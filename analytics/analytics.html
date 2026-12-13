@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Activity Tracker</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Minimal Header -->
+    <header class="card page-header anim-in">
+      <div class="header-left">
+        <img src="../icons/icon48.png" alt="" class="header-logo">
+        <div>
+          <h1>Analytics</h1>
+          <span id="dbBadge" class="badge badge-neutral">Syncing</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="month-nav surface-soft">
+          <button id="prevMonthBtn" class="btn btn-icon" title="Previous">&#8592;</button>
+          <span id="monthLabel" class="month-label">Dec 2026</span>
+          <button id="nextMonthBtn" class="btn btn-icon" title="Next">&#8594;</button>
+        </div>
+        <button id="todayBtn" class="btn">Today</button>
+        <button id="exportCsvBtn" class="btn btn-primary">CSV</button>
+        <button id="refreshBtn" class="btn" title="Refresh">&#8635;</button>
+        <button id="openDebugPageBtn" class="btn" title="Debug">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20v-9M6 12H3M21 12h-3M19 6l-2.5 2.5M5 6l2.5 2.5M19 18l-2.5-2.5M5 18l2.5-2.5"/><rect x="8" y="6" width="8" height="12" rx="4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Offline Pill -->
+    <div id="offlineNotice" class="card offline-notice hidden">
+      Backend offline — run <code>start-backend.bat</code>
+    </div>
+
+    <!-- Animated KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card card-hover kpi-card anim-in anim-d1">
+        <div class="kpi-icon kpi-blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <span class="kpi-lbl muted">Browser</span>
+          <strong id="mActiveVal" class="kpi-val">0m</strong>
+          <span id="mActiveSub" class="kpi-sub muted">0d</span>
+        </div>
+      </div>
+      <div class="card card-hover kpi-card anim-in anim-d2">
+        <div class="kpi-icon kpi-rose">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </div>
+        <div>
+          <span class="kpi-lbl muted">Watch</span>
+          <strong id="mWatchVal" class="kpi-val">0m</strong>
+          <span id="mWatchSub" class="kpi-sub muted">0%</span>
+        </div>
+      </div>
+      <div class="card card-hover kpi-card anim-in anim-d3">
+        <div class="kpi-icon kpi-green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <span class="kpi-lbl muted">Focus</span>
+          <strong id="mFocusVal" class="kpi-val">0</strong>
+          <span id="mBestDaySub" class="kpi-sub muted">—</span>
+        </div>
+      </div>
+      <div class="card card-hover kpi-card anim-in anim-d4">
+        <div class="kpi-icon kpi-sky">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 2 2 4 5 4 8a8 8 0 1 1-16 0c0-4 3-7 8-10z"/></svg>
+        </div>
+        <div>
+          <span class="kpi-lbl muted">Streak</span>
+          <strong id="mStreakVal" class="kpi-val">0d</strong>
+          <span id="mHighLowSub" class="kpi-sub muted">0m / 0m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Grid -->
+    <div class="workspace-grid">
+      <!-- Left: Calendar + 7d Visual + Hive Pills -->
+      <div class="left-col">
+        <section class="card calendar-panel anim-in anim-d1">
+          <div class="panel-head">
+            <h2>Calendar</h2>
+            <div class="cal-legend">
+              <span class="legend-dot level-0"></span>
+              <span class="legend-dot level-2"></span>
+              <span class="legend-dot level-4"></span>
+            </div>
+          </div>
+          <div class="weekday-row">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </section>
+
+        <section class="card trend-panel anim-in anim-d2">
+          <div class="panel-head">
+            <h2>7-Day Trend</h2>
+            <span id="trendRangeLabel" class="muted small-hint">7d</span>
+          </div>
+          <div id="trendChartWrap" class="chart-box surface-soft"></div>
+        </section>
+
+        <section class="card db-panel anim-in anim-d3">
+          <div class="panel-head">
+            <h2>Hive DB</h2>
+            <span id="dbTotalSize" class="badge badge-neutral">0 KB</span>
+          </div>
+          <div id="dbBoxesList" class="db-boxes-strip"></div>
+        </section>
+      </div>
+
+      <!-- Right: Date Deep Dive -->
+      <div class="right-col">
+        <section class="card detail-hero anim-in anim-d1">
+          <div class="detail-head">
+            <div>
+              <h2 id="selectedDateTitle">Today</h2>
+              <div class="detail-mini-row">
+                <span class="chip-stat">Active <strong id="dActiveVal">0m</strong></span>
+                <span class="chip-stat">Watch <strong id="dWatchVal">0m</strong></span>
+                <span class="chip-stat text-high">High <strong id="dHighVal">0m</strong></span>
+                <span class="chip-stat text-low">Low <strong id="dLowVal">0m</strong></span>
+              </div>
+            </div>
+            <!-- Animated Priority Donut -->
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 100 100">
+                <circle class="donut-track" cx="50" cy="50" r="38"></circle>
+                <circle id="donutHigh" class="donut-seg seg-d-high" cx="50" cy="50" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+                <circle id="donutMed" class="donut-seg seg-d-med" cx="50" cy="50" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+                <circle id="donutLow" class="donut-seg seg-d-low" cx="50" cy="50" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+              </svg>
+              <div class="donut-center">
+                <strong id="dFocusVal">0</strong>
+                <span class="muted">Score</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card detail-section anim-in anim-d2">
+          <div class="panel-head">
+            <h3>24h Timeline</h3>
+            <div class="dot-legend">
+              <span class="dl-item"><i class="dl-blue"></i>Active</span>
+              <span class="dl-item"><i class="dl-rose"></i>Watch</span>
+            </div>
+          </div>
+          <div id="hourlyChartWrap" class="hourly-box surface-soft"></div>
+        </section>
+
+        <section class="card detail-section anim-in anim-d3">
+          <div class="panel-head">
+            <h3>Watch Log</h3>
+            <span id="dWatchCount" class="badge badge-neutral">0</span>
+          </div>
+          <div id="dWatchList" class="scroll-list scroll-soft"></div>
+        </section>
+
+        <section class="card detail-section anim-in anim-d4">
+          <div class="panel-head">
+            <h3>Categories & Sites</h3>
+          </div>
+          <div id="dCategoriesList" class="cat-bars"></div>
+          <div class="divider"></div>
+          <div id="dDomainsList" class="scroll-list scroll-soft"></div>
+        </section>
+
+        <section class="card detail-section anim-in anim-d4">
+          <div class="panel-head">
+            <h3>Assistant</h3>
+          </div>
+          <div id="dInsightsList" class="insights-chips"></div>
+          <form id="dateAskForm" class="ask-row">
+            <input id="dateAskInput" type="text" class="input" placeholder="Ask..." autocomplete="off">
+            <button type="submit" class="btn btn-primary">Go</button>
+          </form>
+          <div id="dateAskAnswer" class="ask-answer surface-soft hidden"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="analytics.js"></script>
+</body>
+</html>

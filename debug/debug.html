@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug — Activity Tracker</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="debug.css">
+</head>
+<body>
+  <div class="debug-wrap">
+    <header class="card debug-header anim-in">
+      <div class="head-left">
+        <img src="../icons/icon48.png" alt="" class="head-logo">
+        <h1>Debug</h1>
+        <span id="backendStatusBadge" class="badge badge-neutral">Probing</span>
+      </div>
+      <div class="head-actions">
+        <label class="auto-pill surface-soft">
+          <input id="autoRefreshChk" type="checkbox" checked>
+          <span>Auto 3s</span>
+        </label>
+        <button id="refreshNowBtn" class="btn" title="Refresh">&#8635;</button>
+        <button id="openAnalyticsBtn" class="btn btn-primary">Analytics</button>
+      </div>
+    </header>
+
+    <!-- Quick Actions -->
+    <section class="card action-bar anim-in anim-d1">
+      <div class="section-head">
+        <h2>Actions</h2>
+        <span id="actionFeedback" class="muted small-txt">Ready</span>
+      </div>
+      <div class="btn-grid">
+        <button id="simStudyBtn" class="btn">Study +3m</button>
+        <button id="simDistractionBtn" class="btn">Distract +3m</button>
+        <button id="testNotifBtn" class="btn">Notify</button>
+        <button id="flushQueueBtn" class="btn">Flush</button>
+        <button id="seedDataBtn" class="btn btn-primary">Seed 7d</button>
+        <button id="resetDataBtn" class="btn btn-danger">Reset</button>
+      </div>
+    </section>
+
+    <!-- Runtime State -->
+    <div class="grid-2">
+      <section class="card panel anim-in anim-d2">
+        <div class="section-head">
+          <h2>Java + Hive</h2>
+          <span id="jvmSummary" class="badge badge-neutral">Offline</span>
+        </div>
+        <pre id="javaDebugPre" class="surface-soft code-box scroll-soft">—</pre>
+      </section>
+
+      <section class="card panel anim-in anim-d2">
+        <div class="section-head">
+          <h2>Extension State</h2>
+          <span id="queueCountBadge" class="badge badge-neutral">0</span>
+        </div>
+        <pre id="extStatePre" class="surface-soft code-box scroll-soft">—</pre>
+      </section>
+    </div>
+
+    <!-- Events & API -->
+    <div class="grid-2">
+      <section class="card panel anim-in anim-d3">
+        <div class="section-head">
+          <h2>Events</h2>
+          <span id="eventsCountBadge" class="badge badge-neutral">0</span>
+        </div>
+        <div id="eventsTable" class="events-list scroll-soft"></div>
+      </section>
+
+      <section class="card panel anim-in anim-d3">
+        <div class="section-head">
+          <h2>API</h2>
+          <span id="apiLatencyBadge" class="badge badge-neutral">—</span>
+        </div>
+        <form id="apiTestForm" class="api-form">
+          <div class="api-row">
+            <select id="apiPresetSelect" class="select">
+              <option value="GET|/health">GET /api/health</option>
+              <option value="GET|/debug/state">GET /api/debug/state</option>
+              <option value="GET|/summary/today">GET /api/summary/today</option>
+              <option value="GET|/analytics/calendar">GET /api/analytics/calendar</option>
+              <option value="GET|/rules">GET /api/rules</option>
+              <option value="GET|/notifications">GET /api/notifications</option>
+              <option value="GET|/db/stats">GET /api/db/stats</option>
+              <option value="POST|/assistant/ask">POST /api/assistant/ask</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </div>
+          <div class="api-row-2">
+            <select id="apiMethodSelect" class="select">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <input id="apiPathInput" type="text" class="input" value="/health">
+          </div>
+          <textarea id="apiBodyInput" class="input body-area" rows="2" placeholder='JSON body'></textarea>
+        </form>
+        <pre id="apiResponsePre" class="surface-soft code-box scroll-soft">—</pre>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="debug.js"></script>
+</body>
+</html>
