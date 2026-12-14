@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Tracker — Focus, Watch &amp; Calendar Analytics</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="stylesheet" href="shared/theme.css" />
+  <style>
+    .landing-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-link:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-link.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      padding: 22px;
+    }
+    .feature-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+    .feature-card p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .install-card {
+      margin-top: 24px;
+      padding: 24px 28px;
+    }
+    .install-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+    .install-card ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 0.92rem;
+    }
+    code {
+      background: var(--bg-tint);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <main class="landing-wrap">
+    <section class="card hero">
+      <div>
+        <div class="hero-brand">
+          <img src="icons/icon128.png" alt="Activity Tracker Icon" class="hero-logo" />
+          <div>
+            <h1>Activity Tracker</h1>
+            <div class="pill-row">
+              <span class="pill">Chrome Manifest V3</span>
+              <span class="pill">Focus &amp; Watch Analytics</span>
+              <span class="pill">Offline Queue Support</span>
+            </div>
+          </div>
+        </div>
+        <p>
+          Tracks active browser time and video watch activity across platforms like YouTube, Udemy,
+          Coursera, and Twitch, with priority alerts, focus scoring, and calendar-wise analytics.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn-link primary" href="https://github.com/J1birajdar/activity_tracker_extension" target="_blank" rel="noreferrer">
+          View on GitHub
+        </a>
+        <a class="btn-link" href="analytics/analytics.html">Open Analytics UI</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card feature-card">
+        <h2>Extension Popup</h2>
+        <p>Live active domain status, Focus Mode &amp; Pause controls, daily score ring, priority mix, alerts, and domain rules.</p>
+        <a class="btn-link" href="popup/popup.html">Preview Popup</a>
+      </article>
+
+      <article class="card feature-card">
+        <h2>Calendar Analytics</h2>
+        <p>Monthly activity &amp; watch metrics, focus streaks, day-by-day calendar view, and CSV export.</p>
+        <a class="btn-link" href="analytics/analytics.html">Preview Analytics</a>
+      </article>
+
+      <article class="card feature-card">
+        <h2>Debug Console</h2>
+        <p>Inspect runtime state, simulate study or distraction sessions, flush the offline queue, and probe backend health.</p>
+        <a class="btn-link" href="debug/debug.html">Preview Debug UI</a>
+      </article>
+    </section>
+
+    <section class="card install-card">
+      <h2>Install in Google Chrome</h2>
+      <ol>
+        <li>Download or clone the repository from <code>https://github.com/J1birajdar/activity_tracker_extension</code>.</li>
+        <li>Open <code>chrome://extensions</code> in Chrome and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>.</li>
+        <li>Note: Chrome extension APIs (<code>chrome.storage</code>, <code>chrome.tabs</code>, <code>chrome.alarms</code>) only run when loaded inside Chrome rather than as a hosted webpage.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
